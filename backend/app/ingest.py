@@ -256,6 +256,9 @@ class DocumentNormalizer:
 
         output_file = Path(output_path_str)
 
+        if not input_path.exists() or not input_path.is_dir():
+            raise FileNotFoundError(f"Input folder not found: {input_folder}")
+
         if output_file.is_dir():
             output_file = output_file / "docs.jsonl"
             print(f"Note: Output path was a directory. Saving to {output_file}")

@@ -3,15 +3,11 @@
 Pytest tests for DocumentNormalizer and document ingestion.
 """
 
-# import os
 import json
 import pytest
 import tempfile
 from pathlib import Path
 from datetime import datetime
-
-# import sys
-# sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from app.ingest import (
     DocumentNormalizer, 

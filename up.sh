@@ -151,3 +151,8 @@ if [ ! -f "data/processed/docs.jsonl" ]; then
 else
     success "Processed data already exists"
 fi
+
+if [ ! -f "data/index/bm25/bm25_model.pkl" ]; then
+    echo " Building BM25 Index..."
+    python -m app.index --input data/processed/docs.jsonl
+fi
