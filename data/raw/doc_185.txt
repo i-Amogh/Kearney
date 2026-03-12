@@ -1,0 +1,3 @@
+Title: Induced subgraph isomorphism problem
+
+In complexity theory and graph theory, induced subgraph isomorphism is an NP-complete decision problem that involves finding a given graph as an induced subgraph of a larger graph.

@@ -128,3 +128,14 @@ echo "     - data/metrics    (metrics and results)"
 echo ""
 echo "  4. Start developing!"
 echo ""
+
+echo "Checking for sample corpus..."
+
+if [ ! -f "data/raw/corpus_downloaded.flag" ]; then
+    echo "Downloading sample corpus (300 docs)..."
+    uv run scripts/download_corpus.py || error_exit "Failed to download corpus"
+    touch data/raw/corpus_downloaded.flag
+    success "Sample corpus downloaded"
+else
+    success "Sample corpus already present"
+fi
