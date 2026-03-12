@@ -139,3 +139,15 @@ if [ ! -f "data/raw/corpus_downloaded.flag" ]; then
 else
     success "Sample corpus already present"
 fi
+
+echo "Processing corpus into JSONL..."
+
+export PYTHONPATH="${PYTHONPATH:-}$(pwd)/backend"
+
+if [ ! -f "data/processed/docs.jsonl" ]; then
+    echo "Running data ingestion..."
+    uv run -m app.ingest --input data/raw --out data/processed || error_exit "Ingest failed"
+    success "Data ingestion complete"
+else
+    success "Processed data already exists"
+fi
