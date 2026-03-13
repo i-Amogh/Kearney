@@ -165,3 +165,41 @@ if [ ! -f "data/index/bm25/bm25_model.pkl" ]; then
     echo "Starting Indexing Phase..."
     python -m app.index --input data/processed/docs.jsonl
 fi
+
+echo "Starting services..."
+
+# if [ -d ".git" ]; then
+#     export GIT_COMMIT=$(git rev-parse --short HEAD)
+#     echo "📌 Current Commit Hash: $GIT_COMMIT"
+# else
+#     export GIT_COMMIT="no-git-repo"
+# fi
+
+# uv run uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --reload &
+# BACKEND_PID=$!
+# success "Backend started on http://localhost:8000 (PID: $BACKEND_PID)"
+
+# # Capture the hash specifically into a local variable first
+# GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "no-git-repo")
+# echo "📌 Injecting Commit Hash: $GIT_HASH"
+
+# # Set PYTHONPATH and GIT_COMMIT directly in the execution line
+# PYTHONPATH="${PYTHONPATH:-}:$(pwd)/backend" \
+# GIT_COMMIT="$GIT_HASH" \
+# uv run uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --reload &
+# BACKEND_PID=$!
+# success "Backend started on http://localhost:8000 (PID: $BACKEND_PID)"
+
+# 1. Capture the latest hash
+GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "no-git-repo")
+
+# 2. Write it to a .env file in the backend directory
+# This ensures uvicorn reloads see the change immediately
+echo "GIT_COMMIT=$GIT_HASH" > backend/.env
+echo "✅ Commit hash $GIT_HASH written to backend/.env"
+
+# 3. Start uvicorn
+export PYTHONPATH="${PYTHONPATH:-}:$(pwd)/backend"
+uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --reload &
+BACKEND_PID=$!
+success "Backend started on http://localhost:8000 (PID: $BACKEND_PID)"
