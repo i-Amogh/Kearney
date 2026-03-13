@@ -11,7 +11,7 @@ import uuid
 # import glob
 import uuid
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Dict, Optional, Union
 from dataclasses import dataclass, asdict
@@ -227,7 +227,7 @@ class DocumentNormalizer:
             title=title,
             text=processed_text if isinstance(processed_text, str) else normalized_text,
             source=str(path.absolute()),
-            created_at=datetime.utcnow().isoformat() + 'Z'
+            created_at=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         )
         
         # Validate

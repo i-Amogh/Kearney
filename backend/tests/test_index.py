@@ -10,7 +10,7 @@ import tempfile
 import shutil
 from pathlib import Path
 
-from app.index import BM25Index, BM25IndexError
+from app.index.index import BM25Index, BM25IndexError
 
 class TestBM25Index:
     """Test suite for BM25Index."""

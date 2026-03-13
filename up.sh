@@ -152,7 +152,16 @@ else
     success "Processed data already exists"
 fi
 
+if [[ "$(uname -s)" == "Darwin" ]]; then
+    echo "Patching macOS OpenMP conflict to prevent Segmentation Fault..."
+    # Allow the duplicate library to exist without crashing
+    export KMP_DUPLICATE_LIB_OK=TRUE
+    # Force single-threaded execution for FAISS/Torch to avoid memory collisions
+    export OMP_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
+fi
+
 if [ ! -f "data/index/bm25/bm25_model.pkl" ]; then
-    echo " Building BM25 Index..."
+    echo "Starting Indexing Phase..."
     python -m app.index --input data/processed/docs.jsonl
 fi
